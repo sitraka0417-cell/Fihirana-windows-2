@@ -1,0 +1,39 @@
+'use strict';
+const { contextBridge, ipcRenderer } = require('electron');
+
+const inv = (ch, ...a) => ipcRenderer.invoke(ch, ...a);
+
+contextBridge.exposeInMainWorld('api', {
+  db: {
+    meta: () => inv('db:meta'),
+    hymns: (lang) => inv('db:hymns', lang),
+    stanzas: (lang, num) => inv('db:stanzas', lang, num),
+    lyricsSearch: (lang, q) => inv('db:lyrics', lang, q),
+    chapter: (tr, b, c) => inv('db:chapter', tr, b, c),
+    verse: (tr, b, c, v) => inv('db:verse', tr, b, c, v),
+    verseCount: (tr, b, c) => inv('db:verseCount', tr, b, c),
+    compare: (trs, b, c) => inv('db:compare', trs, b, c),
+    search: (tr, q, from, to) => inv('db:search', tr, q, from, to),
+    resolveRef: (tr, q) => inv('db:resolveRef', tr, q)
+  },
+  store: {
+    load: () => inv('store:load'),
+    save: (o) => inv('store:save', o)
+  },
+  proj: {
+    displays: () => inv('proj:displays'),
+    open: (displayId) => inv('proj:open', displayId),
+    close: () => inv('proj:close'),
+    isOpen: () => inv('proj:isOpen'),
+    scene: (s) => ipcRenderer.send('proj:scene', s),
+    last: () => inv('proj:last'),
+    onScene: (cb) => ipcRenderer.on('proj:scene', (e, s) => cb(s)),
+    onState: (cb) => ipcRenderer.on('proj:state', (e, v) => cb(v))
+  },
+  pickBackground: () => inv('dialog:bg'),
+  builtinBackgrounds: () => inv('app:bgs'),
+  exportData: () => inv('dialog:export'),
+  importData: () => inv('dialog:import'),
+  openExternal: (u) => inv('app:open', u),
+  version: () => inv('app:version')
+});
