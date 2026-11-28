@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="mg">
+<head>
+<meta charset="utf-8">
+<title>Projection</title>
+<link rel="stylesheet" href="stage.css">
+<style>html, body { margin: 0; height: 100%; background: #000; overflow: hidden; cursor: none; }
+#stage { position: fixed; inset: 0; }</style>
+</head>
+<body>
+<div id="stage"></div>
+<script src="render.js"></script>
+<script>
+  const root = document.getElementById('stage');
+  let last = { kind: 'blank' };
+  const show = (s) => { last = s || { kind: 'blank' }; Scene.render(root, last); };
+  api.proj.onScene(show);
+  api.proj.last().then(show);
+  window.addEventListener('resize', () => Scene.render(root, last));
+</script>
+</body>
+</html>

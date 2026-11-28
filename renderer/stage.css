@@ -1,0 +1,16 @@
+/* Scène de projection : commune à l'aperçu (fenêtre principale) et à l'écran de projection */
+.stage { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; color: #fff; font-family: 'Segoe UI', Arial, sans-serif; }
+.stage .st-bg { position: absolute; inset: 0; overflow: hidden; }
+.stage .bgmedia { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stage .st-dim { position: absolute; inset: 0; }
+.stage .st-content { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 4% 7% 4% 7%; box-sizing: border-box; }
+.stage.blank .st-bg, .stage.blank .st-dim { visibility: hidden; }
+.stage .st-head { opacity: .85; text-align: left; font-weight: 600; letter-spacing: .02em; }
+.stage .st-main { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.stage .st-label { font-weight: 800; margin-bottom: .4em; letter-spacing: .08em; }
+.stage .txt { max-width: 100%; white-space: pre-line; overflow-wrap: anywhere; }
+.stage .st-ref { text-align: center; margin-top: 1.5%; font-weight: 700; opacity: .92; }
+.stage .tx-title { font-size: 1.5em; font-weight: 800; line-height: 1.15; margin-bottom: .2em; }
+.stage .tx-sub { font-size: 1em; opacity: .9; margin-bottom: .5em; }
+.stage .tx-body { font-size: .9em; line-height: 1.3; }
+.stage .tx-body p, .stage .tx-body div { margin: 0; }

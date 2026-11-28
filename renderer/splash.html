@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="mg">
+<head>
+<meta charset="utf-8">
+<title>Baiboly sy Fihirana Advantista</title>
+<style>
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; font-family: 'Segoe UI', Arial, sans-serif; -webkit-user-select: none; user-select: none; }
+  .wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .card {
+    width: 600px; height: 340px; box-sizing: border-box; border-radius: 22px; padding: 28px 34px 22px 34px;
+    background: linear-gradient(135deg, #0f766e 0%, #0b3d4a 55%, #0a1220 100%);
+    box-shadow: 0 18px 50px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.12) inset;
+    color: #fff; display: flex; gap: 26px; position: relative; overflow: hidden; animation: pop .45s ease-out both;
+  }
+  .card::before, .card::after { content: ''; position: absolute; border-radius: 50%; border: 2px solid rgba(255,255,255,.07); }
+  .card::before { width: 300px; height: 300px; right: -90px; top: -110px; }
+  .card::after { width: 200px; height: 200px; right: 20px; top: -50px; }
+  .logo { flex: 0 0 96px; }
+  .logo svg { width: 96px; height: 96px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.4)); }
+  .txt { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  h1 { margin: 2px 0 10px 0; font-size: 24px; line-height: 1.15; font-weight: 800; }
+  .by { font-size: 15px; opacity: .95; margin: 0 0 4px 0; }
+  .ct { font-size: 14px; opacity: .85; margin: 0; }
+  .desc { margin: 14px 0 0 0; font-size: 14px; line-height: 1.45; opacity: .92; }
+  .bar { position: absolute; left: 34px; right: 34px; bottom: 20px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.18); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 35%; border-radius: 4px; background: #2dd4bf; animation: slide 1.3s ease-in-out infinite; }
+  @keyframes slide { 0% { margin-left: -35%; } 100% { margin-left: 100%; } }
+  @keyframes pop { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="logo">
+      <svg viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#fff" d="M54,40 C47,35 38,34 29,35.5 L29,70 C38,68.5 47,69.5 54,74.5 C61,69.5 70,68.5 79,70 L79,35.5 C70,34 61,35 54,40 Z"/>
+        <path stroke="#0f766e" stroke-width="2" fill="none" d="M54,41 L54,73"/>
+        <path fill="#fbbf24" d="M58,26 L58,44 C56.8,43.2 55.2,43 54,43.6 C52,44.6 51.5,47 53.2,48.2 C55,49.4 57.6,48.6 58.6,46.4 C58.9,45.8 59,45.2 59,44.6 L59,29 L67,27.4 L67,38 C65.8,37.2 64.2,37 63,37.6 C61,38.6 60.5,41 62.2,42.2 C64,43.4 66.6,42.6 67.6,40.4 C67.9,39.8 68,39.2 68,38.6 L68,24 Z"/>
+      </svg>
+    </div>
+    <div class="txt">
+      <h1>Baiboly sy Fihirana Advantista</h1>
+      <p class="by">Novolavolain'i Sitraka Nambinintsoa</p>
+      <p class="ct">sitraka0417@gmail.com</p>
+      <p class="ct">034 80 175 59</p>
+      <p class="desc">Ahitanao ny Baiboly version samihafa sy ny fihirana Advantista ary ny fihirana an'ny ankizy.</p>
+    </div>
+    <div class="bar"><i></i></div>
+  </div>
+</div>
+</body>
+</html>
