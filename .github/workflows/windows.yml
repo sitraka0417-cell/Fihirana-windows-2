@@ -1,0 +1,48 @@
+name: Windows installer (Baiboly sy Fihirana Advantista)
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Installer les dépendances
+        run: npm install --no-audit --no-fund
+
+      - name: Construire l'installateur (NSIS)
+        run: npx electron-builder --win nsis --x64 --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+
+      - name: Publier l'artefact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Baiboly-Fihirana-Setup
+          path: dist/Baiboly-Fihirana-Setup.exe
+
+      # Lien direct stable (partageable) :
+      # https://github.com/sitraka0417-cell/fihirana-windows/releases/download/windows/Baiboly-Fihirana-Setup.exe
+      - name: Publier dans la Release « windows »
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: windows
+          name: Baiboly sy Fihirana Advantista (Windows)
+          body: Alaivo ny Baiboly-Fihirana-Setup.exe eto ambany dia alefaso hametrahana azy amin'ny Windows.
+          files: dist/Baiboly-Fihirana-Setup.exe
+          make_latest: true
+          prerelease: false
