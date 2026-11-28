@@ -1,0 +1,58 @@
+{
+  "name": "baiboly-fihirana",
+  "productName": "Baiboly sy Fihirana Advantista",
+  "version": "1.0.0",
+  "description": "Baiboly sy Fihirana Advantista - version Windows avec projection",
+  "author": "Sitraka Nambinintsoa <sitraka0417@gmail.com>",
+  "license": "UNLICENSED",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64 --publish never"
+  },
+  "dependencies": {
+    "sql.js": "^1.10.3"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "mg.sitraka.baibolyfihirana",
+    "productName": "Baiboly sy Fihirana Advantista",
+    "copyright": "© Sitraka Nambinintsoa",
+    "artifactName": "Baiboly-Fihirana-Setup.exe",
+    "directories": { "output": "dist" },
+    "files": [
+      "**/*",
+      "!data/**",
+      "!bg/**",
+      "!dist/**",
+      "!test/**",
+      "!build/**",
+      "!.github/**",
+      "!README.md"
+    ],
+    "extraResources": [
+      { "from": "data", "to": "data" },
+      { "from": "bg", "to": "bg" }
+    ],
+    "win": {
+      "target": [ { "target": "nsis", "arch": [ "x64" ] } ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Baiboly sy Fihirana Advantista",
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "uninstallDisplayName": "Baiboly sy Fihirana Advantista",
+      "language": "1036"
+    }
+  }
+}
