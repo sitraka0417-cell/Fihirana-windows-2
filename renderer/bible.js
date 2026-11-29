@@ -191,7 +191,7 @@ const Bible = {
     App.save();
     this.verses = await api.db.chapter(this.tr, this.book, this.chapter);
     if (this.cmp) this.cmpData = await api.db.compare(App.S.cmpTrs, this.book, this.chapter);
-    if (!opts.keepSel) { this.sel = new Set(opts.select ? [opts.select] : []); this.menuOn = this.sel.size > 0 && !Proj.bibleActive(); }
+    if (!opts.keepSel) { this.sel = new Set(opts.select ? [opts.select] : []); this.menuOn = false; }
     if (opts.select) { this.anchor = opts.select; this.lastSel = opts.select; }
     this.searchOn = false;
     this.drawChapters();
@@ -273,16 +273,15 @@ const Bible = {
   },
 
   // ------------------------------------------------------------------ sélection / projection
-  // Projection en cours : un simple clic projette l'andininy sans afficher le menu ; Ctrl+clic ouvre la sélection (menu),
-  // ensuite un simple clic ajoute / retire un andininy. Quand tout est désélectionné, le menu disparaît.
+  // Le menu (Adika, Loko, Tiana…) n'apparaît qu'avec Ctrl+clic (projection ou non) ; ensuite un simple clic ajoute / retire un andininy.
+  // Un simple clic sans menu : sélectionne (et projette si la projection est active). Quand tout est désélectionné, le menu disparaît.
   onVerse(v, e) {
-    const proj = Proj.bibleActive();
-    if (e.shiftKey && this.anchor && (this.menuOn || !proj)) {
+    if (e.shiftKey && this.anchor) {
       const a = Math.min(this.anchor, v);
       const b = Math.max(this.anchor, v);
       this.sel = new Set(this.verses.filter((x) => x.verse >= a && x.verse <= b).map((x) => x.verse));
       this.menuOn = true;
-    } else if (e.ctrlKey || e.metaKey || this.menuOn || !proj) {
+    } else if (e.ctrlKey || e.metaKey || this.menuOn) {
       if (this.sel.has(v)) this.sel.delete(v); else this.sel.add(v);
       this.anchor = v;
       this.menuOn = this.sel.size > 0;
@@ -302,7 +301,7 @@ const Bible = {
   },
   selectVerse(v) {
     this.sel = new Set([v]);
-    this.menuOn = !Proj.bibleActive();
+    this.menuOn = false;
     this.anchor = v;
     this.afterSel(v);
     this.scrollTo(v, false);

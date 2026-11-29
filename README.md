@@ -28,8 +28,8 @@ satria voatahiry ao amin'ny `%APPDATA%\Baiboly sy Fihirana Advantista`.
   Tsindrio indray ny **Projeter** hanalana azy. Ny fanovana dikan-teny dia tsy manala ny andininy projeté.
 * Fitadiavana boky : soraty ohatra `ton` → ↑ ↓ hisafidy → Entrée → soraty ny laharan'ny toko (ohatra `1` `6` = 16) → Entrée → andininy → Entrée.
 * Tsindrio ny andininy → eo ambany ny safidy : Adika, Loko, Tiana ; ary « Hampitaha » any ambony. Tsindrio indray ny andininy voafidy hanala ny safidy ;
-  rehefa tsy misy voafidy intsony dia miala ny menu. Rehefa mandeha ny projection dia tsy miseho ny menu raha tsindrina fotsiny ny andininy ;
-  **Ctrl + tsindry** no manokatra ny safidy (ary avy eo tsy mila Ctrl intsony hanampiana andininy hafa).
+  rehefa tsy misy voafidy intsony dia miala ny menu. Tsy miseho ny menu raha tsindrina fotsiny ny andininy (mandeha na tsy mandeha ny projection) ;
+  **Ctrl + tsindry** foana no manokatra ny menu (ary avy eo tsy mila Ctrl intsony hanampiana andininy hafa).
 * Ao amin'ny dock havanana : fandaharana « Vao avy naseho » (historique) azo averina projeter.
 
 ## Fihirana
