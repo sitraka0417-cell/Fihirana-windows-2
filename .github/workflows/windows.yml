@@ -36,7 +36,7 @@ jobs:
           path: dist/Baiboly-Fihirana-Setup.exe
 
       # Lien direct stable (partageable) :
-      # https://github.com/sitraka0417-cell/fihirana-windows/releases/download/windows/Baiboly-Fihirana-Setup.exe
+      # https://github.com/sitraka0417-cell/Fihirana-windows-2/releases/download/windows/Baiboly-Fihirana-Setup.exe
       - name: Publier dans la Release « windows »
         uses: softprops/action-gh-release@v2
         with:

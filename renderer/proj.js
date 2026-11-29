@@ -168,7 +168,7 @@ const Proj = {
     this.refresh();
   },
   status() {
-    if (this.black) return 'Écran noir';
+    if (this.black) return 'Ecran logo';
     if (this.mode === 'hymn' && this.hymn) {
       const H = this.hymn;
       return 'Fihirana ' + H.num + ' · ' + (H.showRef ? 'Isan\'andininy' : (H.idx + 1) + '/' + H.pages.length);
@@ -209,7 +209,7 @@ const Proj = {
     E.bNext = h('button', { class: 'btn', title: 'Manaraka  ( > )', onclick: () => this.step(1) }, '▶');
     E.bR = h('button', { class: 'btn', title: 'Isan\'andininy  ( R )', onclick: () => this.hymnR() }, 'R');
     E.bStop = h('button', { class: 'btn grow', onclick: () => this.stop() }, '■ Fanajanona ny projection');
-    E.bBlack = h('button', { class: 'btn', title: 'Écran noir  ( B )', onclick: () => this.toggleBlack() }, '⬛ Mainty');
+    E.bBlack = h('button', { class: 'btn', title: 'Ecran logo  ( B )', onclick: () => this.toggleBlack() }, '◼ Logo');
     E.size = h('span', { class: 'grow', style: { textAlign: 'center' } }, '100%');
     E.sel = h('select', { class: 'select grow', onchange: () => { App.S.settings.display = E.sel.value === 'auto' || E.sel.value === 'window' ? E.sel.value : Number(E.sel.value); App.save(); } });
     E.bScreen = h('button', { class: 'btn primary', onclick: () => this.toggleScreen() }, 'Sokafy ny ecran');

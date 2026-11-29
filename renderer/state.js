@@ -9,7 +9,7 @@ function defStyle(size) {
   return { font: 'Segoe UI', weight: '700', italic: false, color: '#ffffff', shadow: true, align: 'center', line: 1.3, size };
 }
 function defBg(name) {
-  return { kind: 'builtin', name, fit: 'cover', zoom: 1, x: 50, y: 50, dim: 0.35 };
+  return { kind: 'builtin', name, fit: 'cover', zoom: 1, x: 50, y: 50, dim: 0.5 };
 }
 function defaults() {
   return {
@@ -47,6 +47,10 @@ function deepMerge(base, over) {
 App.load = async function () {
   const saved = await api.store.load();
   App.S = deepMerge(defaults(), saved || {});
+  if (!App.S.settings.dimV2) {
+    for (const k of Object.keys(App.S.settings.bg || {})) if (App.S.settings.bg[k] && App.S.settings.bg[k].dim === 0.35) App.S.settings.bg[k].dim = 0.5;
+    App.S.settings.dimV2 = true;
+  }
   App.meta = await api.db.meta();
   App.bgs = await api.builtinBackgrounds();
 };

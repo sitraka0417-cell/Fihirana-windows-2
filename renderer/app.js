@@ -8,7 +8,7 @@ const VIEWS = [
   ['about', 'Momba', 'ℹ']
 ];
 const LINKS = {
-  windows: 'https://github.com/sitraka0417-cell/fihirana-windows/releases/download/windows/Baiboly-Fihirana-Setup.exe',
+  windows: 'https://github.com/sitraka0417-cell/Fihirana-windows-2/releases/download/windows/Baiboly-Fihirana-Setup.exe',
   android: 'https://github.com/sitraka0417-cell/fihirana/releases/download/apk/Fihirana-Baiboly.apk'
 };
 
@@ -69,7 +69,14 @@ function clear(m) { m.textContent = ''; return m; }
 
 async function renderAbout(m) {
   const ver = await api.version();
-  const link = (label, url) => h('div', { class: 'row', style: { margin: '6px 0' } }, h('button', { class: 'btn small', onclick: () => api.openExternal(url) }, label), h('span', { style: { color: 'var(--mut)', fontSize: '12px' } }, url));
+  const copyUrl = async (url) => {
+    try { await navigator.clipboard.writeText(url); } catch (e) {
+      const ta = h('textarea', { style: { position: 'fixed', left: '-999px' } }, url);
+      document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    }
+    toast('Voadika ny rohy');
+  };
+  const link = (label, url) => h('div', { class: 'row', style: { margin: '6px 0' } }, h('button', { class: 'btn small', onclick: () => api.openExternal(url) }, label), h('button', { class: 'btn small', title: 'Adika ny rohy hozaraina', onclick: () => copyUrl(url) }, '⧉ Adika'), h('span', { style: { color: 'var(--mut)', fontSize: '12px' } }, url));
   m.append(h('div', { class: 'view' }, h('div', { class: 'toolbar' }, h('b', {}, 'Momba ny application')),
     h('div', { class: 'about' },
       h('img', { class: 'logo', src: 'icon.png', alt: '' }),
@@ -87,6 +94,7 @@ async function renderAbout(m) {
 // ---------------------------------------------------------------- clavier global
 window.addEventListener('keydown', (e) => {
   if (e.ctrlKey && !e.altKey && (e.key === '+' || e.key === '=' || e.key === '-')) { e.preventDefault(); Proj.bump(e.key === '-' ? -10 : 10); return; }
+  if (e.ctrlKey && !e.altKey && !e.shiftKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); Proj.bump(e.key === 'ArrowUp' ? 10 : -10); return; }
   if (e.ctrlKey && e.key.toLowerCase() === 'k' && App.view === 'bible') { e.preventDefault(); Bible.focusPick(); return; }
   if (isTyping(e) || e.ctrlKey || e.altKey || e.metaKey) return;
   const k = e.key;
@@ -98,6 +106,7 @@ window.addEventListener('keydown', (e) => {
   else if (k === '-') { Proj.bump(-10); }
   else if (k === 'ArrowDown' && App.view === 'bible') { e.preventDefault(); Bible.stepVerse(1); }
   else if (k === 'ArrowUp' && App.view === 'bible') { e.preventDefault(); Bible.stepVerse(-1); }
+  else if (k === 'Escape' && App.view === 'bible' && Bible.menuOn) { Bible.clearSel(); }
   else if (k === '/' && App.view === 'bible') { e.preventDefault(); Bible.focusPick(); }
 });
 

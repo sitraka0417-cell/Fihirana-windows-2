@@ -2,7 +2,7 @@
 const TR_COLORS = ['#0f766e', '#3949ab', '#b45309', '#be185d', '#15803d', '#6d28d9'];
 
 const Bible = {
-  els: {}, tr: 1, book: 400, chapter: 1, verses: [], sel: new Set(), anchor: 0, lastSel: 0,
+  els: {}, tr: 1, book: 400, chapter: 1, verses: [], sel: new Set(), menuOn: false, anchor: 0, lastSel: 0,
   cmp: false, cmpData: null, searchOn: false, searchRes: null, searchScope: 0,
   bookIdx: [], sugList: [], sugIdx: 0, chTimer: null,
 
@@ -36,6 +36,7 @@ const Bible = {
     this.book = S.lastBible.book;
     this.chapter = S.lastBible.chapter;
     this.sel = new Set();
+    this.menuOn = false;
     this.searchOn = false;
     if (!this.bookIdx.length) this.buildBookIndex();
     const E = this.els = {};
@@ -190,7 +191,7 @@ const Bible = {
     App.save();
     this.verses = await api.db.chapter(this.tr, this.book, this.chapter);
     if (this.cmp) this.cmpData = await api.db.compare(App.S.cmpTrs, this.book, this.chapter);
-    if (!opts.keepSel) this.sel = new Set(opts.select ? [opts.select] : []);
+    if (!opts.keepSel) { this.sel = new Set(opts.select ? [opts.select] : []); this.menuOn = this.sel.size > 0 && !Proj.bibleActive(); }
     if (opts.select) { this.anchor = opts.select; this.lastSel = opts.select; }
     this.searchOn = false;
     this.drawChapters();
@@ -272,22 +273,36 @@ const Bible = {
   },
 
   // ------------------------------------------------------------------ sélection / projection
+  // Projection en cours : un simple clic projette l'andininy sans afficher le menu ; Ctrl+clic ouvre la sélection (menu),
+  // ensuite un simple clic ajoute / retire un andininy. Quand tout est désélectionné, le menu disparaît.
   onVerse(v, e) {
-    if (e.ctrlKey || e.metaKey) {
-      if (this.sel.has(v)) this.sel.delete(v); else this.sel.add(v);
-      this.anchor = v;
-    } else if (e.shiftKey && this.anchor) {
+    const proj = Proj.bibleActive();
+    if (e.shiftKey && this.anchor && (this.menuOn || !proj)) {
       const a = Math.min(this.anchor, v);
       const b = Math.max(this.anchor, v);
       this.sel = new Set(this.verses.filter((x) => x.verse >= a && x.verse <= b).map((x) => x.verse));
+      this.menuOn = true;
+    } else if (e.ctrlKey || e.metaKey || this.menuOn || !proj) {
+      if (this.sel.has(v)) this.sel.delete(v); else this.sel.add(v);
+      this.anchor = v;
+      this.menuOn = this.sel.size > 0;
+    } else if (this.sel.size === 1 && this.sel.has(v)) {
+      this.sel = new Set();
     } else {
       this.sel = new Set([v]);
       this.anchor = v;
     }
     this.afterSel(v);
   },
+  clearSel() {
+    this.sel = new Set();
+    this.menuOn = false;
+    this.syncMarks();
+    this.drawBar();
+  },
   selectVerse(v) {
     this.sel = new Set([v]);
+    this.menuOn = !Proj.bibleActive();
     this.anchor = v;
     this.afterSel(v);
     this.scrollTo(v, false);
@@ -309,6 +324,8 @@ const Bible = {
       Proj.bibleOff();
     } else {
       Proj.bibleOn();
+      this.menuOn = false;
+      this.drawBar();
       if (this.lastSel && this.sel.has(this.lastSel)) this.projectVerse(this.lastSel);
     }
     this.syncProjectButton();
@@ -343,6 +360,8 @@ const Bible = {
     if (x.tr !== this.tr) { this.tr = x.tr; App.S.bibleTr = x.tr; App.save(); this.drawTrs(); }
     await this.load(x.book, x.chapter, { select: x.verse });
     this.projectVerse(x.verse);
+    this.menuOn = false;
+    this.drawBar();
     this.syncProjectButton();
   },
   async setTr(id) {
@@ -372,7 +391,7 @@ const Bible = {
     const E = this.els;
     const list = this.selList();
     E.bar.textContent = '';
-    if (!list.length) { E.bar.classList.add('hidden'); return; }
+    if (!list.length || !this.menuOn) { E.bar.classList.add('hidden'); return; }
     E.bar.classList.remove('hidden');
     const nums = list.map((v) => v.verse);
     const keys = nums.map((n) => this.book + ':' + this.chapter + ':' + n);
@@ -385,7 +404,7 @@ const Bible = {
       h('button', { class: 'btn small', onclick: () => this.setColor(keys, 0) }, '✕ Esory ny loko'),
       h('button', { class: 'btn' + (allFav ? ' on' : ''), onclick: () => this.toggleFav(keys) }, allFav ? '★ Tiana' : '☆ Tiana'),
       h('span', { class: 'grow' }),
-      h('button', { class: 'btn', onclick: () => { this.sel = new Set(); this.syncMarks(); this.drawBar(); } }, 'Foano')
+      h('button', { class: 'btn', onclick: () => this.clearSel() }, 'Foano')
     );
   },
   async copy() {

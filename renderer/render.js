@@ -3,6 +3,20 @@
 (function () {
   const ALLOWED = new Set(['B', 'I', 'U', 'STRONG', 'EM', 'SPAN', 'BR', 'DIV', 'P', 'FONT', 'H1', 'H2', 'H3', 'SUB', 'SUP']);
   const DROP = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'LINK', 'META', 'SVG', 'IMG', 'VIDEO', 'AUDIO', 'FORM', 'INPUT']);
+  const TEXT_SHADOW = '0 0 .06em #000, .03em .03em 0 #000, -.03em .03em 0 #000, .03em -.03em 0 #000, -.03em -.03em 0 #000, 0 .05em .2em rgba(0,0,0,.95), 0 0 .5em rgba(0,0,0,.7)';
+  const LOGO_SVG = '<svg viewBox="0 0 1000 900" xmlns="http://www.w3.org/2000/svg">'
+    + '<defs><radialGradient id="lgb" cx="50%" cy="30%" r="75%"><stop offset="0" stop-color="#1aa6c8"/><stop offset="1" stop-color="#0a2a5e"/></radialGradient>'
+    + '<linearGradient id="lgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#e0a000"/></linearGradient>'
+    + '<linearGradient id="lgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16407e"/><stop offset="1" stop-color="#0a1f4a"/></linearGradient></defs>'
+    + '<circle cx="500" cy="330" r="300" fill="url(#lgb)" stroke="url(#lgg)" stroke-width="16"/>'
+    + '<g transform="translate(197.6 25) scale(5.6)"><path fill="#fff" d="M54,40 C47,35 38,34 29,35.5 L29,70 C38,68.5 47,69.5 54,74.5 C61,69.5 70,68.5 79,70 L79,35.5 C70,34 61,35 54,40 Z"/>'
+    + '<path stroke="#0a2a5e" stroke-width="1" fill="none" d="M54,41 L54,73"/>'
+    + '<path fill="#fbbf24" d="M58,26 L58,44 C56.8,43.2 55.2,43 54,43.6 C52,44.6 51.5,47 53.2,48.2 C55,49.4 57.6,48.6 58.6,46.4 C58.9,45.8 59,45.2 59,44.6 L59,29 L67,27.4 L67,38 C65.8,37.2 64.2,37 63,37.6 C61,38.6 60.5,41 62.2,42.2 C64,43.4 66.6,42.6 67.6,40.4 C67.9,39.8 68,39.2 68,38.6 L68,24 Z"/></g>'
+    + '<rect x="60" y="640" width="880" height="150" rx="34" fill="url(#lgr)" stroke="url(#lgg)" stroke-width="8"/>'
+    + '<text x="500" y="742" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic" font-weight="700" font-size="84" fill="#fff">Fihirana/Baiboly <tspan fill="#fbbf24">SDA</tspan></text>'
+    + '<rect x="250" y="808" width="500" height="62" rx="31" fill="#0b2a5c" stroke="#fbbf24" stroke-width="5"/>'
+    + '<text x="500" y="851" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="38" fill="#fff">By Sitraka Nambinintsoa</text></svg>';
+  let LOGO_FAIL = false;
   const STYLE_OK = ['color', 'font-size', 'font-weight', 'font-style', 'text-decoration', 'text-align', 'background-color'];
 
   /** Nettoie le HTML saisi par l'utilisateur (tetikasa) : balises et styles autorisés seulement. */
@@ -43,6 +57,18 @@
     return d;
   }
 
+  /** Écran d'accueil / « mainty » : logo (renderer/logo.png si présent, sinon logo vectoriel intégré). */
+  function logoEl() {
+    const d = div('st-logo');
+    if (LOGO_FAIL) { d.innerHTML = LOGO_SVG; return d; }
+    const i = document.createElement('img');
+    i.src = 'logo.png';
+    i.draggable = false;
+    i.onerror = () => { LOGO_FAIL = true; d.textContent = ''; d.innerHTML = LOGO_SVG; };
+    d.append(i);
+    return d;
+  }
+
   function bgKey(bg) {
     return bg && bg.url ? [bg.type, bg.url, bg.fit, bg.zoom, bg.x, bg.y].join('|') : 'none';
   }
@@ -79,8 +105,8 @@
     if (root.__stage) return root.__stage;
     root.classList.add('stage');
     root.textContent = '';
-    const S = { bg: div('st-bg'), dim: div('st-dim'), content: div('st-content'), bgkey: '' };
-    root.append(S.bg, S.dim, S.content);
+    const S = { bg: div('st-bg'), dim: div('st-dim'), scrim: div('st-scrim'), content: div('st-content'), bgkey: '' };
+    root.append(S.bg, S.dim, S.scrim, S.content);
     root.__stage = S;
     return S;
   }
@@ -108,7 +134,7 @@
     el.style.color = st.color || '#ffffff';
     el.style.textAlign = st.align || 'center';
     el.style.lineHeight = String(st.line || 1.3);
-    el.style.textShadow = st.shadow === false ? 'none' : '0 0.04em 0.14em rgba(0,0,0,.9), 0 0 0.45em rgba(0,0,0,.65)';
+    el.style.textShadow = st.shadow === false ? 'none' : TEXT_SHADOW;
   }
 
   function render(root, scene) {
@@ -121,7 +147,7 @@
     const dim = scene.bg && scene.bg.dim != null ? scene.bg.dim : 0.3;
     S.dim.style.background = 'rgba(0,0,0,' + dim + ')';
     S.content.textContent = '';
-    if (blank) return;
+    if (blank) { S.content.append(logoEl()); return; }
 
     const H = root.clientHeight || 1080;
     const st = scene.style || {};
@@ -131,15 +157,16 @@
     if (scene.kind === 'hymn') {
       const head = div('st-head');
       head.textContent = scene.head || '';
-      head.style.fontSize = small + 'px';
+      head.style.fontSize = H * 0.036 + 'px';
       head.style.fontFamily = st.font ? "'" + st.font + "', 'Segoe UI', Arial, sans-serif" : '';
-      head.style.textShadow = '0 0 .3em rgba(0,0,0,.8)';
+      head.style.textShadow = TEXT_SHADOW;
       const main = div('st-main');
-      const label = div('st-label');
-      label.textContent = scene.label || '';
-      label.style.fontSize = H * 0.04 + 'px';
-      label.style.color = scene.isRefrain ? '#2dd4bf' : '#ffb300';
-      label.style.textShadow = '0 0 .3em rgba(0,0,0,.8)';
+      const label = div('st-label ' + (scene.isRefrain ? 'refrain' : 'verse'));
+      const lc = scene.isRefrain ? '#2dd4bf' : '#ffb300';
+      label.textContent = scene.isRefrain ? 'REFRAIN' : (scene.label || '');
+      label.style.fontSize = H * (scene.isRefrain ? 0.042 : 0.052) + 'px';
+      label.style.color = lc;
+      label.style.borderColor = lc;
       const txt = div('txt');
       txt.textContent = scene.text || '';
       applyStyle(txt, st);
@@ -156,11 +183,11 @@
       main.append(txt);
       const ref = div('st-ref');
       ref.textContent = scene.ref || '';
-      ref.style.fontSize = H * 0.045 + 'px';
-      ref.style.color = '#ffcf5a';
+      ref.style.fontSize = H * 0.05 + 'px';
+      ref.style.color = '#ffd36b';
       ref.style.fontFamily = st.font ? "'" + st.font + "', 'Segoe UI', Arial, sans-serif" : '';
-      ref.style.textShadow = '0 0 .3em rgba(0,0,0,.85)';
-      S.content.append(main, ref);
+      ref.style.textShadow = TEXT_SHADOW;
+      S.content.append(ref, main);
       fit(main, txt, base);
     } else if (scene.kind === 'text') {
       const main = div('st-main');

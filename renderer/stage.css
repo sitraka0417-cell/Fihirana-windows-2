@@ -4,12 +4,19 @@
 .stage .bgmedia { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .stage .st-dim { position: absolute; inset: 0; }
 .stage .st-content { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 4% 7% 4% 7%; box-sizing: border-box; }
-.stage.blank .st-bg, .stage.blank .st-dim { visibility: hidden; }
-.stage .st-head { opacity: .85; text-align: left; font-weight: 600; letter-spacing: .02em; }
+.stage .st-scrim { position: absolute; inset: 0; background: radial-gradient(ellipse 85% 75% at 50% 50%, rgba(0,0,0,.42) 0%, rgba(0,0,0,.22) 60%, rgba(0,0,0,0) 100%); pointer-events: none; }
+.stage.blank { background: radial-gradient(ellipse at 50% 38%, #123a66 0%, #0a1c3a 55%, #050b18 100%); }
+.stage.blank .st-bg, .stage.blank .st-dim, .stage.blank .st-scrim { display: none; }
+.stage .st-logo { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; animation: logoin .7s ease-out both; }
+.stage .st-logo img, .stage .st-logo svg { max-width: 100%; max-height: 100%; width: auto; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 .6vh 2vh rgba(0,0,0,.55)); }
+@keyframes logoin { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
+.stage .st-head { opacity: 1; text-align: left; font-weight: 600; letter-spacing: .02em; }
 .stage .st-main { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.stage .st-label { font-weight: 800; margin-bottom: .4em; letter-spacing: .08em; }
+.stage .st-label { font-weight: 800; margin-bottom: .45em; line-height: 1; background: rgba(0,0,0,.55); border: .08em solid currentColor; box-shadow: 0 .1em .4em rgba(0,0,0,.6); }
+.stage .st-label.verse { width: 1.75em; height: 1.75em; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.stage .st-label.refrain { padding: .22em .8em; border-radius: 999px; letter-spacing: .12em; font-size: .8em; }
 .stage .txt { max-width: 100%; white-space: pre-line; overflow-wrap: anywhere; }
-.stage .st-ref { text-align: center; margin-top: 1.5%; font-weight: 700; opacity: .92; }
+.stage .st-ref { align-self: center; text-align: center; margin-bottom: 1.5%; font-weight: 700; padding: .1em .8em; border: .07em solid #ffcf5a; border-radius: 999px; background: rgba(0,0,0,.5); box-shadow: 0 .1em .4em rgba(0,0,0,.6); }
 .stage .tx-title { font-size: 1.5em; font-weight: 800; line-height: 1.15; margin-bottom: .2em; }
 .stage .tx-sub { font-size: 1em; opacity: .9; margin-bottom: .5em; }
 .stage .tx-body { font-size: .9em; line-height: 1.3; }
