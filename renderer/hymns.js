@@ -234,7 +234,7 @@ const Hymns = {
     const x = this.cur;
     if (!x) return;
     if (Proj.hymnActive(x.lang, x.num)) { Proj.stop(); }
-    else Proj.startHymn({ lang: x.lang, num: x.num, title: x.title, pages: this.pagesOf(this.stz) });
+    else Proj.startHymn({ lang: x.lang, num: x.num, title: x.title, author: x.author, key: x.key, pages: this.pagesOf(this.stz) });
     this.syncProjectButton();
   },
   toggleFav() {

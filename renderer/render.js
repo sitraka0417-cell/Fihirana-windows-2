@@ -174,6 +174,34 @@
       main.append(label, txt);
       S.content.append(head, main);
       fit(main, txt, base);
+    } else if (scene.kind === 'hymntitle') {
+      const main = div('st-main');
+      const num = div('st-num');
+      num.textContent = 'N° ' + scene.num;
+      num.style.fontSize = H * 0.06 + 'px';
+      const tb = div('st-tbox');
+      const txt = div('txt');
+      txt.textContent = scene.title || '';
+      applyStyle(txt, st);
+      txt.style.fontWeight = '800';
+      tb.append(txt);
+      const meta = div('st-meta');
+      if (scene.author) {
+        const a = div('st-author');
+        a.textContent = scene.author;
+        a.style.fontSize = H * 0.042 + 'px';
+        a.style.textShadow = TEXT_SHADOW;
+        meta.append(a);
+      }
+      if (scene.key) {
+        const k = div('st-key');
+        k.textContent = 'Tonalité : ' + scene.key;
+        k.style.fontSize = H * 0.04 + 'px';
+        meta.append(k);
+      }
+      main.append(num, tb, meta);
+      S.content.append(main);
+      fit(tb, txt, base * 1.15);
     } else if (scene.kind === 'bible') {
       const main = div('st-main');
       const txt = div('txt');

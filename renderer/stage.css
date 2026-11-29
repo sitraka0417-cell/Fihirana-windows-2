@@ -15,6 +15,11 @@
 .stage .st-label { font-weight: 800; margin-bottom: .45em; line-height: 1; background: rgba(0,0,0,.55); border: .08em solid currentColor; box-shadow: 0 .1em .4em rgba(0,0,0,.6); }
 .stage .st-label.verse { width: 1.75em; height: 1.75em; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
 .stage .st-label.refrain { padding: .22em .8em; border-radius: 999px; letter-spacing: .12em; font-size: .8em; }
+.stage .st-num { font-weight: 800; line-height: 1; padding: .2em .9em; border-radius: 999px; background: rgba(0,0,0,.55); border: .08em solid #ffb300; color: #ffb300; box-shadow: 0 .1em .4em rgba(0,0,0,.6); margin-bottom: .4em; }
+.stage .st-tbox { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+.stage .st-meta { display: flex; flex-direction: column; align-items: center; gap: .35em; margin-top: .4em; }
+.stage .st-author { font-style: italic; font-weight: 600; text-align: center; }
+.stage .st-key { padding: .12em .8em; border-radius: 999px; border: .07em solid #2dd4bf; color: #2dd4bf; background: rgba(0,0,0,.55); font-weight: 700; letter-spacing: .04em; box-shadow: 0 .1em .4em rgba(0,0,0,.6); }
 .stage .txt { max-width: 100%; white-space: pre-line; overflow-wrap: anywhere; }
 .stage .st-ref { align-self: center; text-align: center; margin-bottom: 1.5%; font-weight: 700; padding: .1em .8em; border: .07em solid #ffcf5a; border-radius: 999px; background: rgba(0,0,0,.5); box-shadow: 0 .1em .4em rgba(0,0,0,.6); }
 .stage .tx-title { font-size: 1.5em; font-weight: 800; line-height: 1.15; margin-bottom: .2em; }

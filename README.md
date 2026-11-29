@@ -19,6 +19,7 @@ satria voatahiry ao amin'ny `%APPDATA%\Baiboly sy Fihirana Advantista`.
 | `↑` / `↓` | Baiboly : andininy teo aloha / manaraka |
 | `B` | Ecran logo (soratra sy sary fampiantranoana) |
 | `+` / `-` (na Ctrl + / Ctrl -) | Haben'ny soratra amin'ny projection |
+| `→` / `↓` (na `←` / `↑`) | Fihirana : manaraka / teo aloha. Rehefa tsindrina ny « Projeter » dia **lohateny** (laharana, anarana, mpanoratra, tonalité) no miseho aloha ; `→` na `↓` no mandeha any amin'ny andininy 1 |
 | `Ctrl` + `↑` / `Ctrl` + `↓` | Hanampy / hampihena ny haben'ny soratra amin'ny projection |
 | `Échap` | Baiboly : manala ny safidy sy ny menu |
 | `/` na `Ctrl+K` | Baiboly : mandeha any amin'ny fitadiavana boky |

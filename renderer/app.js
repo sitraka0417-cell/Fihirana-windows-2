@@ -100,6 +100,7 @@ window.addEventListener('keydown', (e) => {
   const k = e.key;
   if (k === '<' || k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); Proj.step(-1); }
   else if (k === '>' || k === 'ArrowRight' || k === 'PageDown') { e.preventDefault(); Proj.step(1); }
+  else if ((k === 'ArrowDown' || k === 'ArrowUp') && Proj.mode === 'hymn' && App.view !== 'bible') { e.preventDefault(); Proj.step(k === 'ArrowDown' ? 1 : -1); }
   else if (k === 'r' || k === 'R') { if (Proj.mode === 'hymn') { e.preventDefault(); Proj.hymnR(); } }
   else if (k === 'b' || k === 'B') { Proj.toggleBlack(); }
   else if (k === '+' || k === '=') { Proj.bump(10); }

@@ -15,6 +15,7 @@ const Proj = {
     if (this.black || this.mode === 'blank') return { kind: 'blank' };
     if (this.mode === 'hymn' && this.hymn) {
       const H = this.hymn;
+      if (H.idx < 0 && !H.showRef) return { kind: 'hymntitle', num: H.num, title: H.title, author: H.author, key: H.key, style: S.style.hymn, scale: S.scale.hymn, bg: Bg.resolve(S.bg.hymn) };
       const p = H.showRef && H.refIdx >= 0 ? H.pages[H.refIdx] : H.pages[H.idx];
       if (!p) return { kind: 'blank' };
       return { kind: 'hymn', head: H.num + ' · ' + H.title, label: p.kind === 'r' ? 'R' : p.label, isRefrain: p.kind === 'r', text: p.text, style: S.style.hymn, scale: S.scale.hymn, bg: Bg.resolve(S.bg.hymn) };
@@ -40,7 +41,8 @@ const Proj = {
 
   // ---------- cantiques ----------
   startHymn(info) {
-    this.hymn = { lang: info.lang, num: info.num, title: info.title, pages: info.pages, idx: 0, showRef: false, refIdx: -1 };
+    // idx = -1 : écran-titre (numéro, titre, auteur, tonalité) ; → / ↓ passe à l'andininy 1
+    this.hymn = { lang: info.lang, num: info.num, title: info.title, author: info.author || '', key: info.key || '', pages: info.pages, idx: -1, showRef: false, refIdx: -1 };
     this.mode = 'hymn';
     this.black = false;
     this.refresh();
@@ -59,14 +61,14 @@ const Proj = {
     const H = this.hymn;
     if (!H) return;
     H.showRef = false;
-    H.idx = Math.max(0, Math.min(H.pages.length - 1, H.idx + d));
+    H.idx = Math.max(-1, Math.min(H.pages.length - 1, H.idx + d));
     this.refresh();
   },
   hymnR() {
     const H = this.hymn;
     if (!H || !H.pages.some((p) => p.kind === 'r')) return;
     if (!H.showRef) {
-      const cur = H.idx;
+      const cur = Math.max(0, H.idx);
       let pick = -1;
       if (H.pages[cur].kind === 'r') pick = cur;
       else if (cur + 1 < H.pages.length && H.pages[cur + 1].kind === 'r') pick = cur + 1;
@@ -171,7 +173,7 @@ const Proj = {
     if (this.black) return 'Ecran logo';
     if (this.mode === 'hymn' && this.hymn) {
       const H = this.hymn;
-      return 'Fihirana ' + H.num + ' · ' + (H.showRef ? 'Isan\'andininy' : (H.idx + 1) + '/' + H.pages.length);
+      return 'Fihirana ' + H.num + ' · ' + (H.showRef ? 'Isan\'andininy' : H.idx < 0 ? 'Lohateny' : (H.idx + 1) + '/' + H.pages.length);
     }
     if (this.mode === 'bible') {
       const c = this.bible.cur;
