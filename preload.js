@@ -30,6 +30,20 @@ contextBridge.exposeInMainWorld('api', {
     onScene: (cb) => ipcRenderer.on('proj:scene', (e, s) => cb(s)),
     onState: (cb) => ipcRenderer.on('proj:state', (e, v) => cb(v))
   },
+  audio: {
+    stats: () => inv('audio:stats'),
+    resolve: (d) => inv('audio:resolve', d),
+    online: () => inv('audio:online'),
+    download: (key) => inv('audio:download', key),
+    downloadCat: (id) => inv('audio:downloadCat', id),
+    pause: () => inv('audio:pause'),
+    resume: () => inv('audio:resume'),
+    cancel: () => inv('audio:cancel'),
+    retry: () => inv('audio:retry'),
+    deleteCat: (id) => inv('audio:deleteCat', id),
+    openDir: () => inv('audio:openDir'),
+    onEvent: (cb) => ipcRenderer.on('audio:ev', (e, m) => cb(m))
+  },
   pickBackground: () => inv('dialog:bg'),
   builtinBackgrounds: () => inv('app:bgs'),
   exportData: () => inv('dialog:export'),

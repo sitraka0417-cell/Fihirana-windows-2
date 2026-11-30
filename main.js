@@ -5,6 +5,7 @@ const fs = require('fs');
 const { pathToFileURL } = require('url');
 const DB = require('./src/db');
 const Store = require('./src/store');
+const AudioStore = require('./src/audio');
 
 const isDev = !app.isPackaged;
 const resDir = (sub) => (isDev ? path.join(__dirname, sub) : path.join(process.resourcesPath, sub));
@@ -212,7 +213,9 @@ if (gotLock) app.whenReady().then(async () => {
     app.quit();
     return;
   }
+  AudioStore.init(resDir('data'), (m) => { if (win && !win.isDestroyed()) win.webContents.send('audio:ev', m); });
   registerIpc();
+  AudioStore.registerIpc(ipcMain);
   await createMain();
   const wait = Math.max(0, MIN_SPLASH_MS - (Date.now() - t0));
   setTimeout(() => {

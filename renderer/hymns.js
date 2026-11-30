@@ -183,6 +183,7 @@ const Hymns = {
   // ------------------------------------------------------------------ lecteur
   async open_(x, quiet) {
     this.cur = x;
+    AudioMgr.setHymn(x);
     this.stz = await this.getStanzas(x.lang, x.num);
     App.S.lastHymn = { lang: x.lang, num: x.num };
     App.save();

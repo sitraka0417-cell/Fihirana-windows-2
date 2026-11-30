@@ -2,6 +2,7 @@
 const VIEWS = [
   ['bible', 'Baiboly', '📖'],
   ['hymns', 'Fihirana', '🎵'],
+  ['audio', 'Audio', '🔊'],
   ['projects', 'Tetikasa', '📝'],
   ['favs', 'Tiana', '★'],
   ['settings', 'Fanovana', '⚙'],
@@ -29,6 +30,7 @@ App.go = function (v) {
   m.textContent = '';
   if (v === 'bible') Bible.render(m);
   else if (v === 'hymns') Hymns.render(m);
+  else if (v === 'audio') AudioPage.render(m);
   else if (v === 'projects') Projects.render(m);
   else if (v === 'favs') renderFavs(m);
   else if (v === 'settings') Settings.render(m);
@@ -95,6 +97,7 @@ async function renderAbout(m) {
 window.addEventListener('keydown', (e) => {
   if (e.ctrlKey && !e.altKey && (e.key === '+' || e.key === '=' || e.key === '-')) { e.preventDefault(); Proj.bump(e.key === '-' ? -10 : 10); return; }
   if (e.ctrlKey && !e.altKey && !e.shiftKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) { e.preventDefault(); Proj.bump(e.key === 'ArrowUp' ? 10 : -10); return; }
+  if (e.ctrlKey && !e.altKey && e.code === 'Space') { e.preventDefault(); AudioMgr.toggle(); return; }
   if (e.ctrlKey && e.key.toLowerCase() === 'k' && App.view === 'bible') { e.preventDefault(); Bible.focusPick(); return; }
   if (isTyping(e) || e.ctrlKey || e.altKey || e.metaKey) return;
   const k = e.key;

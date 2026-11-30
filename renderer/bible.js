@@ -189,6 +189,7 @@ const Bible = {
     this.chapter = Math.max(1, Math.min(this.maxChapter(this.book), this.chapter));
     App.S.lastBible = { book: this.book, chapter: this.chapter };
     App.save();
+    AudioMgr.setBible(this.tr, this.book, this.chapter);
     this.verses = await api.db.chapter(this.tr, this.book, this.chapter);
     if (this.cmp) this.cmpData = await api.db.compare(App.S.cmpTrs, this.book, this.chapter);
     if (!opts.keepSel) { this.sel = new Set(opts.select ? [opts.select] : []); this.menuOn = false; }

@@ -220,6 +220,7 @@ const Proj = {
       h('div', { class: 'dock-h' }, 'Projection', h('small', {}, 'Aperçu')),
       box,
       E.status,
+      AudioMgr.build(),
       h('div', { class: 'row' }, E.bPrev, E.bNext, E.bR, h('span', { class: 'grow' }), E.bBlack),
       h('div', { class: 'row' }, E.bStop),
       h('div', { class: 'row' }, h('span', { style: { color: 'var(--mut)' } }, 'Haben\'ny soratra'), h('span', { class: 'grow' }),
