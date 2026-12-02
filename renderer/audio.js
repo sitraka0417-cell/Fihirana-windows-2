@@ -133,8 +133,20 @@ const AudioMgr = {
     AudioPage.onEvent(m);
   },
 
+  snap() {
+    const e = this.el;
+    return { status: this.status, label: this.label, t: e ? e.currentTime || 0 : 0, d: e && isFinite(e.duration) ? e.duration : 0, paused: e ? e.paused : true, prog: this.prog, msg: this.msg };
+  },
+  seekFrac(f) {
+    if (this.status === 'ready' && this.el.duration && isFinite(f)) this.el.currentTime = Math.max(0, Math.min(1, f)) * this.el.duration;
+  },
+  skip(s) {
+    if (this.status === 'ready' && this.el.duration) this.el.currentTime = Math.max(0, Math.min(this.el.duration, this.el.currentTime + s));
+  },
   tick() {
     const U = this.ui;
+    const now = Date.now();
+    if (now - (this._rt || 0) > 450) { this._rt = now; Remote.schedule(); }
     if (!U.seek) return;
     if (this.status === 'downloading') {
       U.seek.value = this.prog * 1000;
@@ -159,6 +171,7 @@ const AudioMgr = {
     U.seek.disabled = st !== 'ready';
     U.btn.disabled = st === 'none' || st === 'downloading';
     U.btn.textContent = st === 'ready' ? (playing ? '⏸' : '▶') : st === 'downloading' ? '…' : st === 'error' ? '↻' : st === 'none' ? '▶' : '⬇';
+    Remote.schedule();
     U.msg.classList.toggle('err', st === 'offline' || st === 'error');
     U.msg.textContent =
       st === 'none' ? 'Tsy misy audio ho an\'ity.' :

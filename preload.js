@@ -30,6 +30,15 @@ contextBridge.exposeInMainWorld('api', {
     onScene: (cb) => ipcRenderer.on('proj:scene', (e, s) => cb(s)),
     onState: (cb) => ipcRenderer.on('proj:state', (e, v) => cb(v))
   },
+  remote: {
+    info: () => inv('remote:info'),
+    setEnabled: (b) => inv('remote:setEnabled', b),
+    newPin: () => inv('remote:newPin'),
+    state: (s) => ipcRenderer.send('remote:state', s),
+    onCmd: (cb) => ipcRenderer.on('remote:cmd', (e, c) => cb(c)),
+    onQuery: (cb) => ipcRenderer.on('remote:query', (e, q) => cb(q)),
+    reply: (id, data) => ipcRenderer.send('remote:reply', { id, data })
+  },
   audio: {
     stats: () => inv('audio:stats'),
     resolve: (d) => inv('audio:resolve', d),

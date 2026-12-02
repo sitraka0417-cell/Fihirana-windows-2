@@ -20,6 +20,7 @@ satria voatahiry ao amin'ny `%APPDATA%\Baiboly sy Fihirana Advantista`.
 | `B` | Ecran logo (soratra sy sary fampiantranoana) |
 | `+` / `-` (na Ctrl + / Ctrl -) | Haben'ny soratra amin'ny projection |
 | `→` / `↓` (na `←` / `↑`) | Fihirana : manaraka / teo aloha. Rehefa tsindrina ny « Projeter » dia **lohateny** (laharana, anarana, mpanoratra, tonalité) no miseho aloha ; `→` na `↓` no mandeha any amin'ny andininy 1 |
+| `R` (na bokotra « R auto ») | Fihirana : refrain ; « R auto » dia mampiseho ny refrain aorian'ny andininy tsirairay |
 | `Ctrl` + `Espace` | Audio : lalao / pause ny hira na ny toko miseho |
 | `Ctrl` + `↑` / `Ctrl` + `↓` | Hanampy / hampihena ny haben'ny soratra amin'ny projection |
 | `Échap` | Baiboly : manala ny safidy sy ny menu |

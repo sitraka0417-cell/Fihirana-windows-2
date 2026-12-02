@@ -37,6 +37,7 @@ const Proj = {
     if (this.prev) Scene.render(this.prev, s);
     api.proj.scene(s);
     this.updateDock();
+    Remote.schedule();
   },
 
   // ---------- cantiques ----------
@@ -57,10 +58,29 @@ const Proj = {
     H.showRef = false;
     this.refresh();
   },
+  /** true : andininy no miseho, misy refrain ny hira, ary tsy muaraka amin'ny refrain ny pejy manaraka (« tsy adino ny R »). */
+  needRefrain() {
+    const H = this.hymn;
+    if (this.mode !== 'hymn' || !H || H.showRef || H.idx < 0) return false;
+    const p = H.pages[H.idx];
+    if (!p || p.kind !== 'v' || !H.pages.some((x) => x.kind === 'r')) return false;
+    const nx = H.pages[H.idx + 1];
+    return !(nx && nx.kind === 'r');
+  },
   hymnStep(d) {
     const H = this.hymn;
     if (!H) return;
-    H.showRef = false;
+    if (H.showRef) {
+      if (d < 0) { H.showRef = false; this.refresh(); return; }
+      let i = H.idx + 1;
+      while (i < H.pages.length && H.pages[i].kind === 'r') i++;
+      if (i >= H.pages.length) return; // farany : mijanona ny refrain
+      H.showRef = false;
+      H.idx = i;
+      this.refresh();
+      return;
+    }
+    if (d > 0 && App.S.settings.autoRefrain && this.needRefrain()) { this.hymnR(); return; }
     H.idx = Math.max(-1, Math.min(H.pages.length - 1, H.idx + d));
     this.refresh();
   },
@@ -210,6 +230,7 @@ const Proj = {
     E.bPrev = h('button', { class: 'btn', title: 'Teo aloha  ( < )', onclick: () => this.step(-1) }, '◀');
     E.bNext = h('button', { class: 'btn', title: 'Manaraka  ( > )', onclick: () => this.step(1) }, '▶');
     E.bR = h('button', { class: 'btn', title: 'Isan\'andininy  ( R )', onclick: () => this.hymnR() }, 'R');
+    E.bAuto = h('button', { class: 'btn small', title: 'Refrain ho azy aorian\'ny andininy rehetra', onclick: () => { App.S.settings.autoRefrain = !App.S.settings.autoRefrain; App.save(); this.updateDock(); Remote.schedule(); } }, 'R auto');
     E.bStop = h('button', { class: 'btn grow', onclick: () => this.stop() }, '■ Fanajanona ny projection');
     E.bBlack = h('button', { class: 'btn', title: 'Ecran logo  ( B )', onclick: () => this.toggleBlack() }, '◼ Logo');
     E.size = h('span', { class: 'grow', style: { textAlign: 'center' } }, '100%');
@@ -221,7 +242,7 @@ const Proj = {
       box,
       E.status,
       AudioMgr.build(),
-      h('div', { class: 'row' }, E.bPrev, E.bNext, E.bR, h('span', { class: 'grow' }), E.bBlack),
+      h('div', { class: 'row' }, E.bPrev, E.bNext, E.bR, E.bAuto, h('span', { class: 'grow' }), E.bBlack),
       h('div', { class: 'row' }, E.bStop),
       h('div', { class: 'row' }, h('span', { style: { color: 'var(--mut)' } }, 'Haben\'ny soratra'), h('span', { class: 'grow' }),
         h('button', { class: 'btn small', title: 'Ctrl + -', onclick: () => this.bump(-10) }, 'A−'), E.size,
@@ -270,6 +291,8 @@ const Proj = {
     const hasR = this.mode === 'hymn' && this.hymn && this.hymn.pages.some((p) => p.kind === 'r');
     E.bR.disabled = !hasR;
     E.bR.classList.toggle('on', !!(hasR && this.hymn.showRef));
+    E.bR.classList.toggle('pulse', this.needRefrain());
+    E.bAuto.classList.toggle('on', !!App.S.settings.autoRefrain);
     E.bPrev.disabled = E.bNext.disabled = this.mode === 'blank';
     E.bStop.disabled = this.mode === 'blank';
     // historique

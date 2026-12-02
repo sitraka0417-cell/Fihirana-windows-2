@@ -3,6 +3,7 @@ const VIEWS = [
   ['bible', 'Baiboly', '📖'],
   ['hymns', 'Fihirana', '🎵'],
   ['audio', 'Audio', '🔊'],
+  ['remote', 'Finday', '📱'],
   ['projects', 'Tetikasa', '📝'],
   ['favs', 'Tiana', '★'],
   ['settings', 'Fanovana', '⚙'],
@@ -31,6 +32,7 @@ App.go = function (v) {
   if (v === 'bible') Bible.render(m);
   else if (v === 'hymns') Hymns.render(m);
   else if (v === 'audio') AudioPage.render(m);
+  else if (v === 'remote') RemotePage.render(m);
   else if (v === 'projects') Projects.render(m);
   else if (v === 'favs') renderFavs(m);
   else if (v === 'settings') Settings.render(m);

@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="mg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0a1220">
+<title>Fanaraha-maso · Baiboly sy Fihirana</title>
+<style>
+:root{--bg:#0a1220;--card:#121b2e;--card2:#18233b;--line:#25324d;--tx:#eaf0fb;--mut:#8fa0bf;--gold:#fbbf24;--teal:#2dd4bf;--red:#f87171;--blue:#3b82f6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:16px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
+body{display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:#0d1627;border-bottom:1px solid var(--line)}
+header h1{font-size:16px;margin:0;flex:1;font-weight:700;letter-spacing:.2px}
+header h1 small{display:block;color:var(--mut);font-weight:500;font-size:12px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(248,113,113,.2)}
+.dot.on{background:var(--teal);box-shadow:0 0 0 3px rgba(45,212,191,.2)}
+.pill{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:99px;padding:6px 12px;font-size:12px;font-weight:700;letter-spacing:.5px}
+.pill.on{color:#06251f;background:var(--teal);border-color:var(--teal)}
+main{flex:1;overflow:auto;padding:12px 12px 96px;-webkit-overflow-scrolling:touch}
+section{display:none}
+section.on{display:block}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#0d1627;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;background:none;border:0;color:var(--mut);padding:10px 4px 9px;font-size:11px;font-weight:600}
+nav button b{display:block;font-size:20px;line-height:1.1}
+nav button.on{color:var(--gold)}
+button{font:inherit;color:var(--tx);background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;transition:transform .06s,background .15s}
+button:active{transform:scale(.96);background:#223157}
+button:disabled{opacity:.4}
+button.pri{background:var(--gold);color:#241a00;border-color:var(--gold);font-weight:800}
+button.dng{color:var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin:10px 0}
+.status{color:var(--mut);font-size:13px;margin:2px 4px 8px}
+.slide{min-height:170px;max-height:42vh;overflow:auto;border-radius:18px;padding:16px 14px;background:radial-gradient(ellipse at 50% 30%,#123a66 0%,#0a1c3a 60%,#050b18 100%);border:1px solid var(--line);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.slide .tx{white-space:pre-line;font-size:19px;font-weight:700;line-height:1.35;text-shadow:0 1px 3px #000}
+.slide .badge{min-width:40px;height:40px;padding:0 12px;border-radius:99px;border:2px solid var(--gold);color:var(--gold);background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;font-weight:800}
+.slide .badge.r{border-color:var(--teal);color:var(--teal);letter-spacing:2px;font-size:13px}
+.slide .ref{border:2px solid #ffcf5a;color:#ffd36b;border-radius:99px;padding:4px 14px;font-weight:700;background:rgba(0,0,0,.45)}
+.slide .ttl{font-size:22px;font-weight:800}
+.slide .meta{color:#cfe0ff;font-style:italic}
+.slide .key{border:1.5px solid var(--teal);color:var(--teal);border-radius:99px;padding:2px 12px;font-weight:700;font-size:14px}
+.empty{color:var(--mut)}
+.hint{min-height:20px;text-align:center;color:var(--teal);font-weight:700;font-size:14px;margin:8px 0}
+.grid2{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.big{padding:22px 10px;font-size:19px;font-weight:800;border-radius:18px}
+.big.next{background:var(--blue);border-color:var(--blue);color:#fff}
+.rbtn{padding:14px 6px;font-weight:800;font-size:20px;line-height:1.1}
+.rbtn small{display:block;font-size:11px;font-weight:600;color:var(--mut)}
+.rbtn.on{background:var(--teal);color:#06251f;border-color:var(--teal)}
+.rbtn.on small{color:#06251f}
+.pulse{animation:rp 1s ease-in-out infinite;border-color:var(--teal)}
+@keyframes rp{0%,100%{box-shadow:0 0 0 0 rgba(45,212,191,0)}50%{box-shadow:0 0 0 9px rgba(45,212,191,.35)}}
+.row{display:flex;align-items:center;gap:10px;margin-top:10px}
+.row .grow{flex:1}
+.sz{flex:1;text-align:center;font-weight:700}
+.sw{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13px}
+.sw input{width:42px;height:24px;appearance:none;-webkit-appearance:none;border-radius:99px;background:#2a3858;position:relative;outline:0}
+.sw input:checked{background:var(--teal)}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
+.sw input:checked::after{left:21px}
+.audio .lab{font-size:13px;color:var(--mut);margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+.audio .ctl{display:flex;align-items:center;gap:8px}
+.audio .ctl button{width:48px;padding:10px 0;text-align:center;font-size:17px}
+.audio input[type=range]{flex:1;min-width:0;accent-color:var(--gold)}
+.audio .tm{font-size:12px;color:var(--mut);min-width:78px;text-align:right;font-variant-numeric:tabular-nums}
+.audio .msg{font-size:12px;color:var(--mut);margin-top:6px}
+.audio .msg.err{color:var(--red)}
+.audio.off{opacity:.5}
+input[type=text],input[type=search],input:not([type]),select{width:100%;font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;outline:0}
+input:focus,select:focus{border-color:var(--gold)}
+.chips{display:flex;gap:8px;overflow:auto;padding-bottom:6px}
+.chip{white-space:nowrap;border-radius:99px;padding:8px 14px;font-size:14px}
+.chip.on{background:var(--gold);color:#241a00;border-color:var(--gold);font-weight:800}
+.searchrow{display:flex;gap:8px;margin:8px 0}
+.searchrow button{white-space:nowrap}
+.list{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.it{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 10px 10px 12px}
+.it.cur{border-color:var(--gold);box-shadow:inset 3px 0 0 var(--gold)}
+.it .n{min-width:44px;font-weight:800;color:var(--gold);text-align:center}
+.it .t{flex:1;min-width:0}
+.it .t small{display:block;color:var(--mut);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.it .add{padding:8px 12px;font-size:18px}
+.it .tools{display:flex;gap:6px}
+.it .tools button{padding:6px 10px}
+.muted{color:var(--mut);text-align:center;padding:20px 8px}
+.toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#0b1b33;border:1px solid var(--line);color:var(--tx);padding:10px 16px;border-radius:99px;font-size:14px;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.gate{position:fixed;inset:0;background:var(--bg);z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+.gate.on{display:flex}
+.gate input{max-width:220px;text-align:center;font-size:28px;letter-spacing:10px}
+.gate p{color:var(--mut);margin:0}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="gate" id="gate">
+  <h2 style="margin:0">Fanaraha-maso</h2>
+  <p>Soraty ny kaody PIN (4 isa) hita ao amin'ny application eo amin'ny PC.</p>
+  <input id="pin" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••">
+  <button class="pri" id="pinGo" style="min-width:160px">Hiditra</button>
+  <p id="pinErr" style="color:var(--red)"></p>
+</div>
+
+<header>
+  <span class="dot" id="dot"></span>
+  <h1>Fanaraha-maso<small id="hstat">Mifandray…</small></h1>
+  <button class="pill" id="scr">ÉCRAN OFF</button>
+</header>
+
+<main>
+  <section id="t-proj" class="on">
+    <div class="status" id="status">—</div>
+    <div class="slide" id="slide"></div>
+    <div class="hint" id="hint"></div>
+    <div class="grid2">
+      <button class="big" id="bPrev">◀ Teo aloha</button>
+      <button class="big next" id="bNext">Manaraka ▶</button>
+    </div>
+    <div class="grid3">
+      <button class="rbtn" id="bR">R<small>Refrain</small></button>
+      <button class="rbtn" id="bBlack">◼<small>Logo</small></button>
+      <button class="rbtn dng" id="bStop">■<small>Foano</small></button>
+    </div>
+    <div class="row">
+      <button id="bMinus">A−</button><div class="sz" id="size">100%</div><button id="bPlus">A+</button>
+      <label class="sw"><input type="checkbox" id="autoR"> R auto</label>
+    </div>
+    <div class="card audio off" id="audio">
+      <div class="lab"><span id="aLab">Audio</span><span id="aSt"></span></div>
+      <div class="ctl">
+        <button id="aSkipB" title="−10s">−10</button>
+        <button id="aBtn">▶</button>
+        <button id="aSkipF" title="+10s">+10</button>
+        <input type="range" id="aSeek" min="0" max="1000" value="0" disabled>
+        <span class="tm" id="aTm">0:00</span>
+      </div>
+      <div class="msg" id="aMsg"></div>
+    </div>
+    <div class="card hidden" id="nextCard">
+      <div class="status" style="margin:0 0 8px">Manaraka ao amin'ny fandaharana</div>
+      <div class="row" style="margin:0"><div class="grow" id="nextLab" style="font-weight:700"></div><button class="pri" id="nextGo">Alefa ▶</button></div>
+    </div>
+  </section>
+
+  <section id="t-hira">
+    <div class="chips" id="langs"></div>
+    <div class="searchrow"><input id="hq" type="search" placeholder="Laharana, lohateny na teny…" autocomplete="off"><button id="hkb">123</button></div>
+    <div class="list" id="hlist"></div>
+  </section>
+
+  <section id="t-bib">
+    <select id="btr"></select>
+    <div class="row"><select id="bbook" style="flex:2"></select><button id="chP">◀</button><select id="bch" style="flex:1"></select><button id="chN">▶</button></div>
+    <div class="searchrow"><input id="bq" type="search" placeholder="Jaona 3:16 na teny hotadiavina…" autocomplete="off"><button id="bgo">Alefa</button></div>
+    <div class="list" id="blist"></div>
+  </section>
+
+  <section id="t-prog">
+    <div class="grid2"><button id="pPrev">⏮ Teo aloha</button><button class="big next" id="pNext" style="padding:14px">Manaraka ⏭</button></div>
+    <div class="list" id="plist"></div>
+    <div class="row"><button class="dng grow" id="pClear">Foana ny fandaharana</button></div>
+    <p class="muted" style="font-size:13px">Ampio ao amin'ny fandaharana ny hira na andininy amin'ny alalan'ny bokotra « ＋ » ao amin'ny tabilao Hira sy Baiboly.</p>
+  </section>
+</main>
+
+<nav>
+  <button class="on" data-t="proj"><b>📽</b>Projection</button>
+  <button data-t="hira"><b>🎵</b>Hira</button>
+  <button data-t="bib"><b>📖</b>Baiboly</button>
+  <button data-t="prog"><b>📋</b>Fandaharana</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const $ = (s, r) => (r || document).querySelector(s);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmt = (s) => { s = isFinite(s) && s > 0 ? s : 0; return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'); };
+const vib = () => { try { navigator.vibrate && navigator.vibrate(12); } catch (e) { /* tsy ilaina */ } };
+let PIN = localStorage.getItem('fb_pin') || '';
+let S = null;
+let ES = null;
+let tab = 'proj';
+let lang = localStorage.getItem('fb_lang') || 'mg';
+let langs = [];
+let META = null;
+let TR = Number(localStorage.getItem('fb_tr')) || 0;
+let BOOK = Number(localStorage.getItem('fb_book')) || 0;
+let CHAP = Number(localStorage.getItem('fb_ch')) || 1;
+let seeking = false;
+let toastT = null;
+
+const q0 = new URLSearchParams(location.search);
+if (q0.get('pin')) { PIN = q0.get('pin'); localStorage.setItem('fb_pin', PIN); history.replaceState(null, '', location.pathname); }
+
+function toast(m) {
+  const t = $('#toast');
+  t.textContent = m;
+  t.classList.add('on');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove('on'), 1800);
+}
+function gate(on, err) {
+  $('#gate').classList.toggle('on', on);
+  $('#pinErr').textContent = err || '';
+  if (on) setTimeout(() => $('#pin').focus(), 50);
+}
+async function api(path, opt) {
+  const r = await fetch(path, Object.assign({}, opt, { headers: { 'x-pin': PIN, 'Content-Type': 'application/json' } }));
+  if (r.status === 401) { gate(true, PIN ? 'PIN diso' : ''); throw new Error('401'); }
+  if (r.status === 429) { toast('Miandry kely…'); throw new Error('429'); }
+  return r.json();
+}
+const cmd = (o) => { vib(); return api('/api/cmd', { method: 'POST', body: JSON.stringify(o) }).catch(() => toast('Tsy lasa')); };
+
+// ------------------------------------------------------------ fifandraisana
+function setConn(on) {
+  $('#dot').classList.toggle('on', on);
+  if (!on) $('#hstat').textContent = 'Tapaka ny fifandraisana…';
+}
+function connect() {
+  if (ES) ES.close();
+  ES = new EventSource('/events?pin=' + encodeURIComponent(PIN));
+  ES.onopen = () => setConn(true);
+  ES.onmessage = (e) => { try { S = JSON.parse(e.data); setConn(true); render(); } catch (err) { /* tsy ilaina */ } };
+  ES.onerror = () => {
+    setConn(false);
+    if (ES.readyState === 2) api('/api/hello').then(() => setTimeout(connect, 1500)).catch(() => {});
+  };
+}
+$('#pinGo').onclick = () => {
+  const v = $('#pin').value.trim();
+  if (!/^\d{4}$/.test(v)) { $('#pinErr').textContent = 'Isa 4 no ilaina'; return; }
+  PIN = v;
+  localStorage.setItem('fb_pin', PIN);
+  api('/api/hello').then(() => { gate(false); connect(); loadLangs(); loadBible(); }).catch(() => {});
+};
+
+// ------------------------------------------------------------ tabilao
+document.querySelectorAll('nav button').forEach((b) => {
+  b.onclick = () => {
+    tab = b.dataset.t;
+    document.querySelectorAll('nav button').forEach((x) => x.classList.toggle('on', x === b));
+    document.querySelectorAll('section').forEach((s) => s.classList.toggle('on', s.id === 't-' + tab));
+    vib();
+  };
+});
+
+// ------------------------------------------------------------ projection
+function slideHTML() {
+  const sl = S && S.slide;
+  if (!sl || sl.kind === 'blank') return '<div class="empty">' + (S && S.black ? '◼ Ecran logo' : 'Tsy misy projection') + '</div>';
+  if (sl.kind === 'hymn') return '<div class="badge' + (sl.isRefrain ? ' r' : '') + '">' + (sl.isRefrain ? 'REFRAIN' : esc(sl.label)) + '</div><div class="tx">' + esc(sl.text) + '</div>';
+  if (sl.kind === 'hymntitle') return '<div class="badge">N° ' + esc(sl.num) + '</div><div class="ttl">' + esc(sl.title) + '</div>' + (sl.author ? '<div class="meta">' + esc(sl.author) + '</div>' : '') + (sl.key ? '<div class="key">Tonalité : ' + esc(sl.key) + '</div>' : '');
+  if (sl.kind === 'bible') return '<div class="ref">' + esc(sl.ref) + '</div><div class="tx">' + esc(sl.text) + '</div>';
+  if (sl.kind === 'text') return '<div class="ttl">' + esc(sl.title) + '</div><div class="meta">' + esc(sl.sub) + '</div>';
+  return '';
+}
+function render() {
+  if (!S) return;
+  $('#hstat').textContent = S.status || '';
+  $('#status').textContent = S.status || '';
+  const scr = $('#scr');
+  scr.textContent = S.open ? 'ÉCRAN ON' : 'ÉCRAN OFF';
+  scr.classList.toggle('on', !!S.open);
+  $('#slide').innerHTML = slideHTML();
+  const blank = S.mode === 'blank';
+  $('#bPrev').disabled = $('#bNext').disabled = blank;
+  $('#bStop').disabled = blank;
+  $('#bBlack').classList.toggle('on', !!S.black);
+  $('#size').textContent = (S.size || 100) + '%';
+  const hy = S.hymn;
+  const R = $('#bR');
+  R.disabled = !(hy && hy.hasR);
+  R.classList.toggle('on', !!(hy && hy.showRef));
+  R.classList.toggle('pulse', !!(hy && hy.needR));
+  $('#hint').textContent = hy && hy.needR ? '♪ Tsy adino ny Refrain (R)' : '';
+  $('#autoR').checked = !!(hy ? hy.autoR : S.autoR);
+  renderAudio();
+  renderProg();
+  if (tab === 'bib') markBible();
+  if (tab === 'hira') markHymns();
+}
+$('#bPrev').onclick = () => cmd({ t: 'step', d: -1 });
+$('#bNext').onclick = () => cmd({ t: 'step', d: 1 });
+$('#bR').onclick = () => cmd({ t: 'refrain' });
+$('#bBlack').onclick = () => cmd({ t: 'black' });
+$('#bStop').onclick = () => { if (confirm('Hajanona ve ny projection?')) cmd({ t: 'stop' }); };
+$('#bMinus').onclick = () => cmd({ t: 'bump', d: -1 });
+$('#bPlus').onclick = () => cmd({ t: 'bump', d: 1 });
+$('#autoR').onchange = (e) => cmd({ t: 'autoR', v: e.target.checked });
+$('#scr').onclick = () => cmd({ t: 'screen' });
+
+// ------------------------------------------------------------ audio
+function renderAudio() {
+  const A = S && S.audio;
+  const box = $('#audio');
+  if (!A) { box.classList.add('off'); return; }
+  const st = A.status;
+  box.classList.toggle('off', st === 'none');
+  $('#aLab').textContent = A.label ? '🔊 ' + A.label : '🔊 Audio';
+  $('#aSt').textContent = '';
+  const b = $('#aBtn');
+  b.textContent = st === 'ready' ? (A.paused ? '▶' : '⏸') : st === 'downloading' ? '…' : st === 'error' ? '↻' : st === 'none' ? '—' : '⬇';
+  b.disabled = st === 'none' || st === 'downloading';
+  const ready = st === 'ready';
+  $('#aSkipB').disabled = $('#aSkipF').disabled = !ready;
+  const sk = $('#aSeek');
+  sk.disabled = !ready;
+  if (!seeking) sk.value = ready ? (A.d ? (A.t / A.d) * 1000 : 0) : st === 'downloading' ? A.prog * 1000 : 0;
+  $('#aTm').textContent = ready ? fmt(A.t) + ' / ' + fmt(A.d) : st === 'downloading' ? Math.round(A.prog * 100) + '%' : '0:00';
+  const m = $('#aMsg');
+  m.classList.toggle('err', st === 'offline' || st === 'error');
+  m.textContent = st === 'none' ? 'Tsy misy audio ho an\'ity.' :
+    st === 'missing' ? 'Tsy mbola voadina ao amin\'ny PC · tsindrio ⬇ hampidina.' :
+    st === 'downloading' ? 'Mampidina ao amin\'ny PC…' :
+    st === 'ready' ? 'Voadina ✓ (mivoaka eo amin\'ny PC)' :
+    st === 'offline' ? 'Tsy misy fifandraisana internet ao amin\'ny PC' :
+    'Tsy lasa : ' + (A.msg || '') + ' · tsindrio ↻';
+}
+$('#aBtn').onclick = () => cmd({ t: 'audio', a: 'toggle' });
+$('#aSkipB').onclick = () => cmd({ t: 'audio', a: 'skip', s: -10 });
+$('#aSkipF').onclick = () => cmd({ t: 'audio', a: 'skip', s: 10 });
+const sk = $('#aSeek');
+sk.addEventListener('input', () => { seeking = true; });
+sk.addEventListener('change', () => { seeking = false; cmd({ t: 'audio', a: 'seek', f: sk.value / 1000 }); });
+
+// ------------------------------------------------------------ fandaharana
+function itemLabel(it) { return esc(it.label); }
+function renderProg() {
+  const P = (S && S.program) || [];
+  const cur = S ? S.progIdx : -1;
+  const L = $('#plist');
+  const sig = JSON.stringify([P, cur]);
+  if (L.dataset.sig !== sig) {
+    L.dataset.sig = sig;
+    L.innerHTML = P.length ? '' : '<div class="muted">Foana ny fandaharana.</div>';
+    P.forEach((it, i) => {
+      const d = document.createElement('div');
+      d.className = 'it' + (i === cur ? ' cur' : '');
+      d.innerHTML = '<div class="n">' + (i + 1) + '</div><div class="t">' + itemLabel(it) + '</div><div class="tools"><button data-a="up">↑</button><button data-a="dn">↓</button><button data-a="rm" class="dng">✕</button></div>';
+      d.onclick = (e) => {
+        const a = e.target.dataset && e.target.dataset.a;
+        if (a === 'up') cmd({ t: 'pmove', i, d: -1 });
+        else if (a === 'dn') cmd({ t: 'pmove', i, d: 1 });
+        else if (a === 'rm') cmd({ t: 'pdel', i });
+        else cmd({ t: 'pgo', i });
+      };
+      L.append(d);
+    });
+  }
+  const nx = cur + 1 < P.length ? P[cur + 1] : null;
+  $('#nextCard').classList.toggle('hidden', !nx);
+  if (nx) $('#nextLab').textContent = nx.label;
+}
+$('#pNext').onclick = () => cmd({ t: 'pnext' });
+$('#pPrev').onclick = () => cmd({ t: 'pprev' });
+$('#nextGo').onclick = () => cmd({ t: 'pnext' });
+$('#pClear').onclick = () => { if (confirm('Hofafana ve ny fandaharana rehetra?')) cmd({ t: 'pclear' }); };
+
+// ------------------------------------------------------------ hira
+let hlist = [];
+let hTimer = null;
+async function loadLangs() {
+  try { langs = await api('/api/langs'); } catch (e) { return; }
+  if (!langs.some((l) => l.code === lang) && langs[0]) lang = langs[0].code;
+  const C = $('#langs');
+  C.innerHTML = '';
+  langs.forEach((l) => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (l.code === lang ? ' on' : '');
+    b.textContent = l.name;
+    b.onclick = () => { lang = l.code; localStorage.setItem('fb_lang', lang); loadLangs(); };
+    C.append(b);
+  });
+  loadHymns();
+}
+async function loadHymns() {
+  const t = $('#hq').value.trim();
+  try { hlist = await api('/api/hymns?lang=' + encodeURIComponent(lang) + '&q=' + encodeURIComponent(t)); } catch (e) { return; }
+  const L = $('#hlist');
+  L.innerHTML = hlist.length ? '' : '<div class="muted">Tsy hita.</div>';
+  hlist.forEach((x) => {
+    const d = document.createElement('div');
+    d.className = 'it';
+    d.dataset.n = x.num;
+    d.innerHTML = '<div class="n">' + esc(x.num) + '</div><div class="t">' + esc(x.title) + (x.snip ? '<small>' + esc(x.snip) + '</small>' : '') + '</div><button class="add" data-a="add">＋</button>';
+    d.onclick = (e) => {
+      if (e.target.dataset && e.target.dataset.a === 'add') {
+        cmd({ t: 'padd', item: { k: 'h', lang, num: x.num, label: 'Fihirana ' + x.num + ' · ' + x.title } });
+        toast('Nampiana ao amin\'ny fandaharana');
+        return;
+      }
+      cmd({ t: 'hymn', lang, num: x.num });
+      toast('Projeter : ' + x.num);
+    };
+    L.append(d);
+  });
+  markHymns();
+}
+function markHymns() {
+  const cur = S && S.hymn ? S.hymn.num : null;
+  const curLang = S && S.hymn ? S.hymn.lang : null;
+  document.querySelectorAll('#hlist .it').forEach((d) => d.classList.toggle('cur', curLang === lang && Number(d.dataset.n) === cur));
+}
+$('#hq').addEventListener('input', () => { clearTimeout(hTimer); hTimer = setTimeout(loadHymns, 250); });
+$('#hq').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    const n = parseInt($('#hq').value, 10);
+    const hit = hlist.find((x) => x.num === n) || hlist[0];
+    if (hit) { cmd({ t: 'hymn', lang, num: hit.num }); toast('Projeter : ' + hit.num); $('#hq').blur(); }
+  }
+});
+$('#hkb').onclick = () => {
+  const i = $('#hq');
+  const num = i.inputMode === 'numeric';
+  i.inputMode = num ? 'text' : 'numeric';
+  $('#hkb').textContent = num ? '123' : 'Abc';
+  i.focus();
+};
+
+// ------------------------------------------------------------ Baiboly
+async function loadBible() {
+  try { META = await api('/api/bmeta?tr=' + (TR || '')); } catch (e) { return; }
+  TR = META.tr;
+  const st = $('#btr');
+  st.innerHTML = META.trs.map((t) => '<option value="' + t.id + '"' + (t.id === TR ? ' selected' : '') + '>' + esc(t.short + ' · ' + t.name) + '</option>').join('');
+  const sb = $('#bbook');
+  sb.innerHTML = META.books.map((b) => '<option value="' + b.book + '">' + esc(b.name) + '</option>').join('');
+  if (!META.books.some((b) => b.book === BOOK)) BOOK = META.books[0].book;
+  sb.value = BOOK;
+  fillChapters();
+  loadChapter();
+}
+function bookInfo() { return (META && META.books.find((b) => b.book === BOOK)) || { chapters: 1, name: '' }; }
+function fillChapters() {
+  const n = bookInfo().chapters;
+  if (CHAP > n) CHAP = n;
+  if (CHAP < 1) CHAP = 1;
+  $('#bch').innerHTML = Array.from({ length: n }, (_, i) => '<option value="' + (i + 1) + '">' + (i + 1) + '</option>').join('');
+  $('#bch').value = CHAP;
+}
+async function loadChapter() {
+  localStorage.setItem('fb_tr', TR);
+  localStorage.setItem('fb_book', BOOK);
+  localStorage.setItem('fb_ch', CHAP);
+  let rows = [];
+  try { rows = await api('/api/chapter?tr=' + TR + '&book=' + BOOK + '&ch=' + CHAP); } catch (e) { return; }
+  const L = $('#blist');
+  L.dataset.mode = 'chapter';
+  L.innerHTML = rows.length ? '' : '<div class="muted">Tsy misy.</div>';
+  rows.forEach((r) => addVerseRow(L, BOOK, CHAP, r.verse, r.text));
+  markBible();
+}
+function refLabel(book, ch, v) {
+  const b = META && META.books.find((x) => x.book === book);
+  const t = META && META.trs.find((x) => x.id === TR);
+  return (b ? b.name : book) + ' ' + ch + ':' + v + (t ? ' · ' + t.short : '');
+}
+function addVerseRow(L, book, ch, v, text, showRef) {
+  const d = document.createElement('div');
+  d.className = 'it';
+  d.dataset.b = book; d.dataset.c = ch; d.dataset.v = v;
+  d.innerHTML = '<div class="n">' + (showRef ? '' : v) + '</div><div class="t">' + (showRef ? '<b>' + esc(refLabel(book, ch, v)) + '</b>' : '') + '<small style="-webkit-line-clamp:3">' + esc(text) + '</small></div><button class="add" data-a="add">＋</button>';
+  if (showRef) d.firstChild.style.minWidth = '0';
+  d.onclick = (e) => {
+    if (e.target.dataset && e.target.dataset.a === 'add') {
+      cmd({ t: 'padd', item: { k: 'b', tr: TR, book, ch, v, label: refLabel(book, ch, v) } });
+      toast('Nampiana ao amin\'ny fandaharana');
+      return;
+    }
+    cmd({ t: 'verse', tr: TR, book, ch, v });
+    toast('Projeter : ' + refLabel(book, ch, v));
+  };
+  L.append(d);
+}
+function markBible() {
+  const c = S && S.bible;
+  document.querySelectorAll('#blist .it').forEach((d) => d.classList.toggle('cur', !!c && c.tr === TR && c.book === Number(d.dataset.b) && c.chapter === Number(d.dataset.c) && c.verse === Number(d.dataset.v)));
+}
+$('#btr').onchange = (e) => { TR = Number(e.target.value); loadBible(); };
+$('#bbook').onchange = (e) => { BOOK = Number(e.target.value); CHAP = 1; fillChapters(); loadChapter(); };
+$('#bch').onchange = (e) => { CHAP = Number(e.target.value); loadChapter(); };
+$('#chP').onclick = () => {
+  if (CHAP > 1) CHAP--;
+  else { const i = META.books.findIndex((b) => b.book === BOOK); if (i > 0) { BOOK = META.books[i - 1].book; CHAP = META.books[i - 1].chapters; $('#bbook').value = BOOK; } }
+  fillChapters(); loadChapter();
+};
+$('#chN').onclick = () => {
+  if (CHAP < bookInfo().chapters) CHAP++;
+  else { const i = META.books.findIndex((b) => b.book === BOOK); if (i < META.books.length - 1) { BOOK = META.books[i + 1].book; CHAP = 1; $('#bbook').value = BOOK; } }
+  fillChapters(); loadChapter();
+};
+async function bibleSearch() {
+  const q = $('#bq').value.trim();
+  if (!q) { loadChapter(); return; }
+  let r;
+  try { r = await api('/api/bsearch?tr=' + TR + '&q=' + encodeURIComponent(q)); } catch (e) { return; }
+  if (r.ref) {
+    BOOK = r.ref.book; CHAP = r.ref.chapter;
+    $('#bbook').value = BOOK; fillChapters();
+    await loadChapter();
+    if (r.ref.verse) {
+      const d = document.querySelector('#blist .it[data-v="' + r.ref.verse + '"]');
+      if (d) { d.scrollIntoView({ block: 'center' }); cmd({ t: 'verse', tr: TR, book: BOOK, ch: CHAP, v: r.ref.verse }); toast('Projeter : ' + refLabel(BOOK, CHAP, r.ref.verse)); }
+    }
+    return;
+  }
+  const L = $('#blist');
+  L.dataset.mode = 'search';
+  L.innerHTML = r.hits && r.hits.length ? '<div class="muted" style="padding:4px">' + r.total + ' hita' + (r.total > r.hits.length ? ' (aseho ny ' + r.hits.length + ' voalohany)' : '') + '</div>' : '<div class="muted">Tsy hita.</div>';
+  (r.hits || []).forEach((h) => addVerseRow(L, h.book, h.chapter, h.verse, h.text, true));
+  markBible();
+}
+$('#bgo').onclick = bibleSearch;
+$('#bq').addEventListener('keydown', (e) => { if (e.key === 'Enter') { bibleSearch(); $('#bq').blur(); } });
+
+// ------------------------------------------------------------ fanombohana
+(async function start() {
+  try {
+    await api('/api/hello');
+    gate(false);
+    connect();
+    loadLangs();
+    loadBible();
+  } catch (e) {
+    if (!PIN) gate(true, '');
+  }
+})();
+</script>
+</body>
+</html>
